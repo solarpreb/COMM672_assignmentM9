@@ -10,6 +10,8 @@ body {
     max-width: 1200px;
     margin: auto;
     padding: 10px;
+    border-bottom: none;
+    position: relative;
 }
 a {
     color: #e6a563;
@@ -43,7 +45,6 @@ header .container {
 header .container a:first-child {
     width: 250px;
     margin-right: auto;
-
 }
 header ul {
     list-style-type: none;
@@ -60,4 +61,97 @@ header ul {
 }
 nav li {
     margin: 0 1em;
+    position: relative;
+}
+nav li a {
+    padding: 20px 0;
+}
+.sub-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #efefef;
+    padding: 10px 0px;
+    border-radius: 20px;
+    width: 150px;
+    margin-top: 10px;
+    align-items: flex-start;
+    display: none;
+}
+li:hover .sub-menu {
+    display: flex;
+}
+nav li ul li {
+    margin: 10px;
+}
+.navToggler, .navTogglerMenu {
+    display: none;
+}
+
+/****************************************************
+When the menu opens the nav is offset from the header.
+I know it has to do with positioning but I've tried
+all different positions and could not figure out
+how to get it properly aligned.
+*****************************************************/
+@media (max-width: 767px) {
+    * {
+        background-color: #efefef;
+    }
+    .container {
+        border: 5px solid darkgray;
+        border-bottom: none;
+    }
+    header nav {
+        position: absolute;
+        display: block;
+        width: 100%;
+        top: 125px;
+        border-top: none;
+    }
+    ul {
+        padding: 0px;
+    }
+    header ul {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    nav {
+        border: 5px solid darkgray;
+        border-bottom: none;
+    }
+    header nav li {
+        /* margin: 1em 0; */
+        border-top: 2px solid white;
+        padding: 10px 0;
+        margin: 0;
+    }
+    nav li .sub-menu {
+        display: flex;
+        position: relative;
+        width: 100%;
+        align-items: center;
+    }
+    .sub-menu li {
+        background-color: white;
+        border: none;
+    }
+    .navTogglerMenu {
+        display: block;
+    }
+    .navTogglerMenu img {
+        width: 30px;
+    }
+    .menuClose, header nav {
+        display: none;
+    }
+    .navToggler:checked ~ nav, .navToggler:checked ~ .navTogglerMenu .menuClose {
+        display: block;
+    }
+    .navToggler:checked ~ .navTogglerMenu .menuOpen {
+        display: none;
+    }
 }

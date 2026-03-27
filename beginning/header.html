@@ -6,25 +6,32 @@
     <title>Purrfect Vibes - Header</title>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicons/favicon.ico">
 </head>
 <body>
     <header>
         <div class="container">
             <a href="index.html"><img src="images/logo.png" alt="logo"></a>
+            <input type="checkbox" class="navToggler" id="navToggler">
             <nav>
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
-                    <li><a href="features.html">Features</a></li>
+                    <li><a href="features.html">Features</a>
                         <ul class="sub-menu">
                             <li><a href="features.html#cat-care">Cat Care</a></li>
                             <li><a href="features.html#quizzes">Quizzes</a></li>
                             <li><a href="features.html#community">Community</a></li>
                         </ul>
+                    </li>
                     <li><a href="community.html">Community</a></li>
                     <li><a href="contact.html" class="button">Contact</a></li>
                 </ul>
             </nav>
+            <label for="navToggler" class="navTogglerMenu" name="navTogglerMenu">
+                <img src="images/menu.svg" class="menuOpen" alt="menu">
+                <img src="images/x.svg" class="menuClose" alt="close">
+            </label>
         </div>
     </header>
 </body>
